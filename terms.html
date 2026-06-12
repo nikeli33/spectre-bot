@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Пользовательское соглашение — SPECTRE</title>
+
+<meta name="description" content="SPECTRE — Бот для аудита безопасности и пентеста. Скан веб-приложений на уязвимости (XSS, SQLi, 0-day) с отчетом в Telegram.">
+<meta name="keywords" content="ИБ, сканер, аудит, pentest, уязвимости, Telegram бот, zero-day, shodan, nuclei">
+<meta name="author" content="ИП Акулинин Николай Владимирович">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpolygon points='50,5 95,25 95,75 50,95 5,75 5,25' fill='none' stroke='%2300d4f5' stroke-width='4'/%3E%3Cpolygon points='50,20 80,35 80,65 50,80 20,65 20,35' fill='none' stroke='%23e8253a' stroke-width='4'/%3E%3Ccircle cx='50' cy='50' r='8' fill='%23e8253a'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+
+<!-- CUSTOM CURSOR ELEMENTS -->
+<div class="cursor-dot"></div>
+<div class="cursor-ring"></div>
+
+<div class="cyber-bg">
+  <div class="cyber-grid"></div>
+  <div class="ambient-light"></div>
+  <div class="glass-noise"></div>
+</div>
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="nav-logo interactive"><a href="index.html" style="text-decoration:none; color:inherit;">SPECTRE</a></div>
+  <ul class="nav-links">
+    <li><a href="index.html" class="interactive">На главную</a></li>
+  </ul>
+  <a href="https://t.me/neon_spectre_bot" class="nav-cta interactive">System Logon</a>
+</nav>
+
+<section id="doc-content" style="padding-top: 150px; padding-bottom: 80px; max-width: 1000px; margin: 0 auto; padding-left: 2rem; padding-right: 2rem; position: relative; z-index: 10;">
+  <div class="section-header reveal" style="text-align: left; margin-bottom: 3rem;">
+    <span class="section-tag">// LEGAL_DOCUMENT</span>
+    <h1 style="font-family: 'Orbitron', system-ui, sans-serif; font-size: clamp(1.8rem, 4vw, 2.5rem); color: #fff; margin-bottom: 1rem; text-shadow:0 0 20px rgba(0,212,245,0.4);">ПОЛЬЗОВАТЕЛЬСКОЕ <span class="c">СОГЛАШЕНИЕ</span></h1>
+    <p style="color: var(--text-dim); font-family: ui-monospace, SFMono-Regular, monospace; font-size: 0.85rem;">Дата обновления: 30 мая 2025 г.</p>
+  </div>
+  <div class="terminal-wrap reveal" style="padding: 3rem; font-family: ui-monospace, SFMono-Regular, monospace; font-size: 0.95rem; color: #a9bacb; line-height: 1.8; background:#050709;">
+    
+    <h3 style="color: var(--cyan); margin-bottom: 1rem; font-size: 1.2rem;">1. Общие положения</h3>
+    <p style="margin-bottom: 1rem;">1.1. Настоящее Пользовательское соглашение (далее — Соглашение) представляет собой публичную оферту ИП Акулинин Николай Владимирович (ОГРНИП: 322774600709243) (далее — Исполнитель) и устанавливает правила использования Telegram-бота SPECTRE и сайта nexusbots.ru (далее — Сервис).</p>
+    <p style="margin-bottom: 2rem;">1.2. Начиная использовать Сервис, Пользователь подтверждает, что ознакомился с условиями Соглашения и принимает их. В случае несогласия с условиями Пользователь обязан прекратить использование Сервиса.</p>
+
+    <h3 style="color: var(--cyan); margin-bottom: 1rem; font-size: 1.2rem;">2. Предмет соглашения</h3>
+    <p style="margin-bottom: 1rem;">2.1. Исполнитель предоставляет Пользователю программный комплекс, агрегирующий внешние сканеры безопасности (Shodan, Nuclei, Wapiti и пр.), для проведения автоматизированного аудита информационной безопасности (пентеста).</p>
+    <p style="margin-bottom: 2rem;">2.2. Сервис носит исключительно ознакомительный характер и является инструментом легального анализа собственных систем (White Hat Penetration Testing).</p>
+
+    <h3 style="color: var(--cyan); margin-bottom: 1rem; font-size: 1.2rem;">3. Правила использования и обязательства</h3>
+    <p style="margin-bottom: 1rem;">3.1. <strong>Соблюдение Закона</strong>: Пользователь обязуется применять Сервис ИСКЛЮЧИТЕЛЬНО для сканирования и аудита информационной инфраструктуры, веб-приложений и серверов, владельцем которых он является, либо на аудит которых у него есть документально оформленное разрешение от законного владельца.</p>
+    <p style="margin-bottom: 1rem;">3.2. <strong>Запрещенные действия</strong>: Категорически запрещается использование Сервиса для несанкционированного доступа к информации сторонних лиц, подготовки и проведения компьютерных атак (ст. 272, 273 УК РФ).</p>
+    <p style="margin-bottom: 2rem;">3.3. Исполнитель не несет ответственности за любые последствия применения полученной в результате сканирования информации и не возмещает ущерб, нанесенный действиями Пользователя.</p>
+
+    <h3 style="color: var(--cyan); margin-bottom: 1rem; font-size: 1.2rem;">4. Гарантии и ограничения</h3>
+    <p style="margin-bottom: 1rem;">4.1. Сервис поставляется "Как есть" (As Is). Исполнитель не гарантирует 100% обнаружения всех существующих скрытых или 0-day уязвимостей.</p>
+    <p style="margin-bottom: 1rem;">4.2. Алгоритмы сканирования агрегируют открытые данные и применяют безопасные сигнатуры. Сканирование осуществляется в режиме non-destructive (без деструктивного воздействия на базы данных).</p>
+
+  </div>
+</section>
+
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-jp">スペクター セキュリティ</div>
+  <div class="footer-info">
+    <div class="footer-logo interactive" style="font-size: 2rem;"><a href="index.html" style="text-decoration:none; color:inherit;">SPECTRE</a></div>
+    <div class="footer-links">
+      <a href="index.html" class="interactive">Главная</a>
+      <a href="terms.html" class="interactive">Пользовательское соглашение</a>
+      <a href="privacy.html" class="interactive">Политика конфиденциальности</a>
+    </div>
+  </div>
+  <div class="footer-requisites">
+    <p><strong>Оператор ПДн:</strong> ИП Акулинин Николай Владимирович</p>
+    <p><strong>ИНН:</strong> 772603180960 | <strong>ОГРНИП:</strong> 322774600709243 | <strong>ОКВЭД:</strong> 62.01 (основной), 62.02, 62.09</p>
+    <p><strong>Юридический адрес:</strong> г. Москва</p>
+    <p><strong>Сайт:</strong> <a href="https://nexusbots.ru" target="_blank" class="interactive">https://nexusbots.ru</a> | <strong>Email:</strong> <a href="mailto:nexusbots.studio@gmail.com" class="interactive">nexusbots.studio@gmail.com</a></p>
+    <p style="opacity: 0.5; margin-top: 1.5rem; font-size: 0.65rem;">© 2026 NEXUSBOTS CORP. — HACK THE CORE. Все права защищены.<br>Номер в реестре ИСПДн Роскомнадзора: не зарегистрирован (персональные данные не собираются).</p>
+  </div>
+</footer>
+
+<div id="no-cookie-banner" class="cookie-banner">
+  <div class="cookie-content">
+    <span class="cookie-icon">👁️‍🗨️</span>
+    <p><strong>NEXUSBOTS ZERO-TRACKING:</strong> Мы принципиально <strong>не используем</strong> cookie-файлы и сторонние аналитические трекеры (включая инструменты Yandex и Google). Данный сайт не собирает ваши персональные данные. Подробнее — в <a href="privacy.html" class="interactive">Политике конфиденциальности</a>.</p>
+  </div>
+  <button id="cookie-ok" class="btn-primary cookie-btn interactive">ОК</button>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

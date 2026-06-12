@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SPECTRE — Hack The Core</title>
+
+
+
+
+<meta name="description" content="SPECTRE — Бот для аудита безопасности и пентеста. Скан веб-приложений на уязвимости (XSS, SQLi, 0-day) с отчетом в Telegram.">
+<meta name="keywords" content="ИБ, сканер, аудит, pentest, уязвимости, Telegram бот, zero-day, shodan, nuclei">
+<meta name="author" content="ИП Акулинин Николай Владимирович">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpolygon points='50,5 95,25 95,75 50,95 5,75 5,25' fill='none' stroke='%2300d4f5' stroke-width='4'/%3E%3Cpolygon points='50,20 80,35 80,65 50,80 20,65 20,35' fill='none' stroke='%23e8253a' stroke-width='4'/%3E%3Ccircle cx='50' cy='50' r='8' fill='%23e8253a'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- CUSTOM CURSOR ELEMENTS -->
+<div class="cursor-dot"></div>
+<div class="cursor-ring"></div>
+
+<div class="cyber-bg">
+  <div class="cyber-grid"></div>
+  <div class="ambient-light"></div>
+  <div class="data-lines" id="dataLines"></div>
+  <div class="particles" id="particles"></div>
+  <div class="signal-glitch"></div>
+  <div class="glass-noise"></div>
+</div>
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="nav-logo interactive">SPECTRE</div>
+  <ul class="nav-links">
+    <li><a href="#features" class="interactive">Функции</a></li>
+    <li><a href="#dashboard-preview" class="interactive">Аналитика</a></li>
+    <li><a href="#how" class="interactive">Протокол</a></li>
+    <li><a href="#scanners" class="interactive">Арсенал</a></li>
+    <li><a href="#pricing" class="interactive">Тарифы</a></li>
+    <li><a href="#demo" class="interactive">Demo</a></li>
+  </ul>
+  <a href="#cta" class="nav-cta interactive">System Logon</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-text reveal-left">
+    <div class="hero-eyebrow">NEXUSBOTS // CYBER AUDIT SYSTEM</div>
+    <h1>
+      <span class="glitch" data-text="SPECTRE">SPECTRE</span><br>
+      <span class="h1-accent">ВИДИТ</span><br>
+      ВСЁ
+    </h1>
+    <p class="hero-subtitle">
+      Telegram-бот нового поколения для <em>аудита безопасности</em> и поиска уязвимостей (0-day, CVE) в реальном времени. Интеграция с 12+ ведущими ИБ-сканерами в один клик.
+    </p>
+    <div class="hero-btns">
+      <a href="https://t.me/neon_spectre_bot" class="btn-primary interactive" target="_blank">Инициация Сканирования</a>
+      <a href="#how" class="btn-secondary interactive">Документация</a>
+    </div>
+  </div>
+
+  <div class="hero-img-wrap reveal-right">
+    <div class="hero-img-frame interactive">
+      <div class="scan-line"></div>
+      <div class="hud-tl">
+        SYS://NEXUS-7<br>
+        STATUS: ONLINE<br>
+        UPTIME: 99.99%<br>
+        THREATS: SCANNING
+      </div>
+      <div class="hud-br">
+        CVE-2042-SPECTRE<br>
+        ZERO-DAY: 0<br>
+        TARGET: LOCKED<br>
+        ENC: AES-256-GCM
+      </div>
+      <!-- ИЗОБРАЖЕНИЕ АВАТАРА -->
+      <img src="hero_spectre.png" alt="Spectre Cyber Entity" style="min-height: 400px; background: #050709;">
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-bar reveal">
+  <div class="stat-item interactive">
+    <span class="stat-num">12+</span>
+    <span class="stat-label">Про ИБ-движков</span>
+  </div>
+  <div class="stat-item interactive">
+    <span class="stat-num cyan">8 200+</span>
+    <span class="stat-label">CVE сигнатур</span>
+  </div>
+  <div class="stat-item interactive">
+    <span class="stat-num">99.2%</span>
+    <span class="stat-label">Детектирование</span>
+  </div>
+  <div class="stat-item interactive">
+    <span class="stat-num cyan">&lt; 2s</span>
+    <span class="stat-label">Response Time</span>
+  </div>
+</div>
+
+<!-- MARQUEE RIBBON 1 -->
+<div class="marquee-wrapper reveal" style="transform: translateX(-50%) rotate(-1.5deg) scale(1.05); margin-top: 4rem; margin-bottom: 2rem;">
+  <div class="marquee-ribbon cyan">
+    <div class="marquee-content">
+      <span>SPECTRE /// 警告 /// 漏洞扫描 /// NETWORK BREACH /// 网络安全 /// ZERO-DAY /// 数据渗透 ///&nbsp;</span>
+      <span>SPECTRE /// 警告 /// 漏洞扫描 /// NETWORK BREACH /// 网络安全 /// ZERO-DAY /// 数据渗透 ///&nbsp;</span>
+      <span>SPECTRE /// 警告 /// 漏洞扫描 /// NETWORK BREACH /// 网络安全 /// ZERO-DAY /// 数据渗透 ///&nbsp;</span>
+      <span>SPECTRE /// 警告 /// 漏洞扫描 /// NETWORK BREACH /// 网络安全 /// ZERO-DAY /// 数据渗透 ///&nbsp;</span>
+    </div>
+  </div>
+</div>
+
+<!-- FEATURES -->
+<section id="features">
+  <div class="section-header reveal">
+    <span class="section-tag">// ЯДРО СИСТЕМЫ</span>
+    <h2>АРХИТЕКТУРА <span class="r">SPECTRE</span></h2>
+    <p class="section-desc">Три глубоких вектора атаки на инфраструктуру вашего веб-ресурса. Без установки ПО, агрегация отчётов прямо в Telegram.</p>
+  </div>
+
+  <div class="features-grid reveal">
+    <div class="feature-card interactive">
+      <span class="feat-num">01</span>
+      <div class="feat-icon">
+        <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="4" y="4" width="40" height="40" rx="2" stroke="#e8253a" stroke-width="1.5"/>
+          <line x1="4" y1="14" x2="44" y2="14" stroke="#e8253a" stroke-width="1"/>
+          <circle cx="10" cy="9" r="2" fill="#e8253a"/>
+          <circle cx="17" cy="9" r="2" fill="#e8253a" opacity="0.5"/>
+          <circle cx="24" cy="9" r="2" fill="#e8253a" opacity="0.3"/>
+          <path d="M12 24 L20 32 L36 20" stroke="#00d4f5" stroke-width="2" stroke-linecap="round"/>
+          <path d="M8 38 L40 38" stroke="#e8253a" stroke-width="1" opacity="0.3"/>
+          <path d="M8 34 L30 34" stroke="#e8253a" stroke-width="1" opacity="0.3"/>
+        </svg>
+      </div>
+      <div class="feat-title">АГРЕССИВНЫЙ СКАНЕР УЯЗВИМОСТЕЙ</div>
+      <div class="feat-desc">Синхронное подключение к профессиональным сетевым сканерам. Имитация атак нулевого дня, поиск XSS, SQLi, CSRF, RCE, SSRF и обход WAF-фильтров.</div>
+      <div class="feat-tags">
+        <span class="feat-tag red">XSS & SQLi</span>
+        <span class="feat-tag red">RCE</span>
+        <span class="feat-tag red">0-DAY</span>
+        <span class="feat-tag">WAF BYPASS</span>
+      </div>
+    </div>
+
+    <div class="feature-card cyan-top interactive">
+      <span class="feat-num">02</span>
+      <div class="feat-icon">
+        <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="24" cy="24" r="18" stroke="#00d4f5" stroke-width="1.5"/>
+          <circle cx="24" cy="24" r="10" stroke="#00d4f5" stroke-width="1" stroke-dasharray="3 3"/>
+          <circle cx="24" cy="24" r="3" fill="#00d4f5"/>
+          <line x1="24" y1="6" x2="24" y2="14" stroke="#e8253a" stroke-width="2"/>
+          <line x1="38" y1="24" x2="30" y2="24" stroke="#e8253a" stroke-width="2"/>
+          <path d="M12 12 L17 17" stroke="#00d4f5" stroke-width="1.5" opacity="0.5"/>
+        </svg>
+      </div>
+      <div class="feat-title">ПАРАМЕТРИЧЕСКИЙ АУДИТ</div>
+      <div class="feat-desc">Собственный движок Spectre проводит независимый анализ серверов: глубокий реверс-инжиниринг HTTP-заголовков, фаззинг директорий, TLS/SSL бреши и утечки DNS.</div>
+      <div class="feat-tags">
+        <span class="feat-tag cyan">SSL WEAKNESS</span>
+        <span class="feat-tag cyan">DIR FUZZING</span>
+        <span class="feat-tag">CORS</span>
+        <span class="feat-tag">DATA LEAK</span>
+      </div>
+    </div>
+
+    <div class="feature-card interactive">
+      <span class="feat-num">03</span>
+      <div class="feat-icon">
+        <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M8 40 L8 20 L20 20 L20 40" stroke="#e8253a" stroke-width="1.5"/>
+          <path d="M20 40 L20 14 L32 14 L32 40" stroke="#00d4f5" stroke-width="1.5"/>
+          <path d="M32 40 L32 24 L44 24 L44 40" stroke="#e8253a" stroke-width="1.5" opacity="0.5"/>
+          <line x1="4" y1="40" x2="46" y2="40" stroke="#5a6a7a" stroke-width="1"/>
+          <path d="M8 28 L20 22 L32 16 L44 20" stroke="#00d4f5" stroke-width="1.5" stroke-dasharray="4 2"/>
+        </svg>
+      </div>
+      <div class="feat-title">ТЕХНИЧЕСКИЙ SEO INVISIBLE</div>
+      <div class="feat-desc">Факультативный аудит технической составляющей, видимой роботам. От скорости загрузки Node/DOM до скрытых редиректов и black-hat SEO инъекций конкурентов.</div>
+      <div class="feat-tags">
+        <span class="feat-tag">DOM LOAD</span>
+        <span class="feat-tag">CORE VITALS</span>
+        <span class="feat-tag cyan">BOT CLOAKING</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LIVE ANALYTICS DASHBOARD -->
+<section id="dashboard-preview">
+  <div class="dash-container reveal">
+    <div class="dash-content">
+      <span class="section-tag" style="margin-bottom: 2rem;">// ГЛОБАЛЬНЫЙ МОНИТОРИНГ</span>
+      <h3>ВИЗУАЛИЗАЦИЯ<br><span style="color:var(--cyan)">УГРОЗ</span></h3>
+      <p>Spectre не только присылает текстовые отчёты в Telegram, но и генерирует уникальные дашборды для детального разбора инцидентов. Интерактивная карта атак, статистика эксплуатации уязвимостей в реальном времени и графики защищённости серверов.</p>
+      <ul class="dash-list">
+        <li>Интерактивная топология атакуемой сети</li>
+        <li>Скоринг безопасности по стандарту CVSS v3.1</li>
+        <li>Экспорт отчётов в PDF / JSON для DevSecOps команд</li>
+        <li>Историческое сравнение сканов (Diffing)</li>
+      </ul>
+      <a href="#pricing" class="btn-secondary interactive" style="margin-top: 2rem;">Доступ к дашборду</a>
+    </div>
+    <div class="dash-img-wrapper interactive">
+      <!-- ИЗОБРАЖЕНИЕ ДАШБОРДА -->
+      <img src="dashboard_spectre.jpg" alt="SPECTRE Threat Map UI" style="min-height: 400px; background: #050709;">
+      <div class="dash-overlay"></div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="how">
+  <span class="jp-bg" style="top:5%;right:-5%;">侵入</span>
+  <span class="jp-bg" style="bottom:5%;left:-10%; color: var(--cyan);">分析</span>
+  
+  <div class="section-header reveal">
+    <span class="section-tag">// АЛГОРИТМ</span>
+    <h2>ПРОТОКОЛ <span class="c">ВЗАИМОДЕЙСТВИЯ</span></h2>
+    <p class="section-desc">Четыре фазы работы ИИ-движка, от получения команды до генерации отчёта об эксплуатации найденных брешей.</p>
+  </div>
+
+  <div class="timeline">
+    <div class="tl-item reveal">
+      <div class="tl-num"><span>01</span></div>
+      <div class="tl-content">
+        <div class="tl-title">ИНИЦИАЦИЯ СЕССИИ</div>
+        <div class="tl-desc">Откройте бота в Telegram и отправьте команду активации. Spectre запросит целевой URL/IP и глубину проникновения — быстрое сканирование портов или глубокий брутфорс директорий.</div>
+        <span class="tl-code">/scan target=nexusbots.com mode=stealth</span>
+      </div>
+    </div>
+
+    <div class="tl-item reveal">
+      <div class="tl-num c"><span>02</span></div>
+      <div class="tl-content">
+        <div class="tl-title">РАЗВЕРТЫВАНИЕ СЕТИ СКАНЕРОВ</div>
+        <div class="tl-desc">Бот распараллеливает задачи по десяткам микросервисов. Внешние движки простукивают порты, проверяют сертификаты и сличают версии ПО с базой актуальных эксплойтов.</div>
+        <span class="tl-code">MODULE_LOAD: [shodan, nuclei, sslyze_v3] ... INITIALIZED</span>
+      </div>
+    </div>
+
+    <div class="tl-item reveal">
+      <div class="tl-num"><span>03</span></div>
+      <div class="tl-content">
+        <div class="tl-title">ПОИСК ЛОГИЧЕСКИХ ОШИБОК</div>
+        <div class="tl-desc">Собственный эвристический анализатор Spectre эмулирует поведение браузера, собирает заголовки, тестирует CORS-политики и извлекает скрытые ендпоинты из JS бандлов.</div>
+        <span class="tl-code">HEURISTIC_ENGINE: Searching hidden endpoints...</span>
+      </div>
+    </div>
+
+    <div class="tl-item reveal">
+      <div class="tl-num c"><span>04</span></div>
+      <div class="tl-content">
+        <div class="tl-title">АГРЕГАЦИЯ И ВЫВОД</div>
+        <div class="tl-desc">Собранные терабайты сырых данных фильтруются от false-positives. Нейросеть категоризирует уязвимости по критичности и присылает компактный, но исчерпывающий Markdown отчёт в чат.</div>
+        <span class="tl-code">EXPORT REPORT: 2 CRITICAL / 5 HIGH / 12 LOW</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SCANNERS -->
+<section id="scanners">
+  <div class="section-header reveal">
+    <span class="section-tag">// АРСЕНАЛ ИНСТРУМЕНТОВ</span>
+    <h2>ОБЪЕДИНЕННЫЕ <span class="r">МОЩНОСТИ</span></h2>
+    <p class="section-desc">То, на что у пентестера уходят часы ручной работы с консолью, Spectre делает за секунды через агрегацию API.</p>
+  </div>
+
+  <div class="scanners-grid reveal">
+    <div class="scanner-card interactive">
+      <div class="scanner-status"></div>
+      <div class="scanner-name">SHODAN.IO</div>
+      <div class="scanner-type">Cyber Search</div>
+      <div class="scanner-desc">Глубинный парсинг открытых портов, подключенных IoT устройств, баз данных без пароля и теневой инфраструктуры (Shadow IT).</div>
+    </div>
+    <div class="scanner-card interactive">
+      <div class="scanner-status"></div>
+      <div class="scanner-name">PROJECT DISCOVERY NUCLEI</div>
+      <div class="scanner-type">Template Vuln Scan</div>
+      <div class="scanner-desc">Высокоскоростной фаззинг на основе YAML-шаблонов. 7000+ детекторов актуальных CVE из ежедневных апдейтов от комьюнити.</div>
+    </div>
+    <div class="scanner-card interactive">
+      <div class="scanner-status"></div>
+      <div class="scanner-name">SSLYZE ENGINE</div>
+      <div class="scanner-type">Crypto Analyzer</div>
+      <div class="scanner-desc">Выявление Heartbleed, ROBOT, POODLE и других криптографических атак. Анализ доверия цепочки сертификатов (Chain of Trust).</div>
+    </div>
+    <div class="scanner-card interactive">
+      <div class="scanner-status"></div>
+      <div class="scanner-name">WAPITI WEB</div>
+      <div class="scanner-type">Fuzzer & Injector</div>
+      <div class="scanner-desc">Инъекции полезной нагрузки в формы GET/POST для обнаружения Blind SQLi, межсайтового скриптинга (XSS), SSRF и XXE уязвимостей.</div>
+    </div>
+    <div class="scanner-card interactive">
+      <div class="scanner-status"></div>
+      <div class="scanner-name">VIRUS TOTAL (ENTERPRISE)</div>
+      <div class="scanner-type">Malware Threat Intel</div>
+      <div class="scanner-desc">Проверка репутации домена по базам более 70 антивирусных лабораторий. Поиск связанных вредоносных файлов и фишинг-маркеров.</div>
+    </div>
+    <div class="scanner-card interactive">
+      <div class="scanner-status"></div>
+      <div class="scanner-name">NMAP SEC-API</div>
+      <div class="scanner-type">Network Mapper</div>
+      <div class="scanner-desc">Детектирование ОС (OS Fingerprinting), версий запущенных демонов (Service Detection) и обход брандмауэров через Stealth SYN scan.</div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing" style="position: relative; overflow: hidden; padding-top: 6rem; padding-bottom: 6rem;">
+  <!-- CYBER CITY CANVAS -->
+  <canvas id="city-canvas" style="position: absolute; bottom: 0; left: 0; width: 100%; height: 100%; z-index: 0; opacity: 0.6; pointer-events: none;"></canvas>
+  <div class="pricing-bg-gradient" style="position: absolute; inset: 0; background: radial-gradient(circle at 50% 100%, rgba(0, 212, 245, 0.1) 0%, rgba(232, 37, 58, 0.05) 50%, transparent 100%); z-index: 0; pointer-events: none;"></div>
+
+  <div class="section-header reveal" style="position: relative; z-index: 1;">
+    <span class="section-tag">// ЛИЦЕНЗИРОВАНИЕ</span>
+    <h2>ВЫБЕРИ СВОЙ <span class="c">ДОСТУП</span></h2>
+    <p class="section-desc">От базовых проверок для пет-проектов до корпоративного непрерывного мониторинга инфраструктуры.</p>
+  </div>
+
+  <div class="pricing-grid reveal" style="position: relative; z-index: 1;">
+    <div class="price-card interactive">
+      <div class="price-tier">GUEST_PROTOCOL</div>
+      <div class="price-amount">Free <span>/ навсегда</span></div>
+      <ul class="price-features">
+        <li>3 сканирования в сутки</li>
+        <li>Базовый чек (порты, SSL)</li>
+        <li>Формат отчёта (Text)</li>
+        <li class="disabled">Обход WAF / Cloudflare</li>
+        <li class="disabled">Глубокие инъекции (Nuclei)</li>
+      </ul>
+      <a href="https://t.me/neon_spectre_bot" class="btn-secondary btn-block interactive" target="_blank">Активировать</a>
+    </div>
+
+    <div class="price-card popular interactive">
+      <div class="price-tier">CYBER_OPERATIVE</div>
+      <div class="price-amount">$9.99 <span>/ месяц</span></div>
+      <ul class="price-features">
+        <li>Безлимитные сканирования</li>
+        <li>Активация всех 12 сканеров</li>
+        <li>Проверка на CVE & 0-day</li>
+        <li>Экспорт PDF / Markdown</li>
+        <li>SEO + Header Аудит</li>
+      </ul>
+      <a href="https://t.me/neon_spectre_bot" class="btn-primary btn-block interactive" target="_blank">Получить Доступ</a>
+    </div>
+
+    <div class="price-card interactive">
+      <div class="price-tier">NEXUS_SYNDICATE</div>
+      <div class="price-amount">$39.00 <span>/ месяц</span></div>
+      <ul class="price-features">
+        <li>Всё из плана CYBER_OPERATIVE</li>
+        <li>Авто-скан по расписанию (Cron)</li>
+        <li>Доступ к Web Dashboard (GUI)</li>
+        <li>Приоритет в очереди API</li>
+        <li>Аудит Docker / Cloud инфры</li>
+      </ul>
+      <a href="#" class="btn-secondary btn-block interactive">Связаться с агентом</a>
+    </div>
+  </div>
+</section>
+
+<!-- TERMINAL DEMO -->
+<section id="demo">
+  <div class="section-header reveal">
+    <span class="section-tag">// LIVE TERMINAL</span>
+    <h2>SPECTRE <span class="c">СИМУЛЯЦИЯ СЕАНСА</span></h2>
+    <p class="section-desc">Как это выглядит "под капотом", прежде чем выдать вам понятный отчёт.</p>
+  </div>
+
+  <div class="terminal-wrap reveal" id="terminal-wrap">
+    <div class="terminal-bar">
+      <div class="t-dot"></div>
+      <div class="t-dot"></div>
+      <div class="t-dot"></div>
+      <div class="t-title">root@spectre-core:~# terminal_session_7a3f</div>
+    </div>
+    <div class="terminal-body" id="terminal-body">
+      <div class="type-line"><span class="t-dim">Initialize Neural Pentest Interface (v4.2.1)...</span></div>
+      <div class="type-line"><span class="t-prompt">SPECTRE_BOT$</span> <span class="t-cmd">/scan target=https://example-corp.com --exploit=deep --stealth</span></div>
+      <br>
+      <div class="type-line"><span class="t-ok">[✓]</span> Target acquired. Resolving IP... <span class="t-info">104.26.11.23</span></div>
+      <div class="type-line"><span class="t-ok">[✓]</span> Bypassing WAF constraints... DONE</div>
+      <div class="type-line"><span class="t-info">[i]</span> Spawning 12 concurrent worker threads...</div>
+      <br>
+      <div class="type-line"><span class="t-dim">── SHODAN RECON ────────────────────────</span></div>
+      <div class="type-line">&nbsp;&nbsp;<span class="t-warn">[WAR]</span> Port 8443 open (Admin Panel Exposed)</div>
+      <div class="type-line">&nbsp;&nbsp;<span class="t-err">[ERR]</span> Port 3306 MySQL accessible from public interface</div>
+      <br>
+      <div class="type-line"><span class="t-dim">── NUCLEI ENGINE ───────────────────────</span></div>
+      <div class="type-line">&nbsp;&nbsp;<span class="t-err">[CRT]</span> CVE-2023-38408 (OpenSSH RCE) payload SUCCESS !</div>
+      <div class="type-line">&nbsp;&nbsp;<span class="t-warn">[HIG]</span> Reflected XSS detected at /search.php?query= param</div>
+      <div class="type-line">&nbsp;&nbsp;<span class="t-info">[MED]</span> Missing Anti-CSRF tokens on /register endpoint</div>
+      <br>
+      <div class="type-line"><span class="t-dim">── COMPILING RESULTS ───────────────────</span></div>
+      <div class="type-line"><span class="t-err">>> FATAL RISKS FOUND: </span> <span class="t-err">1 CRITICAL</span>, <span class="t-warn">2 HIGH</span></div>
+      <div class="type-line"><span class="t-ok">[✓]</span> Formatting report and dispatching to Telegram User ID: 412999...</div>
+      <br>
+      <div><span class="t-prompt">SPECTRE_BOT$</span><span class="t-caret"></span></div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE RIBBON 2 -->
+<div class="marquee-wrapper reveal" style="transform: translateX(-50%) rotate(2deg) scale(1.05); margin-top: 2rem; margin-bottom: 1rem;">
+  <div class="marquee-ribbon red">
+    <div class="marquee-content reverse" style="animation-duration: 35s;">
+      <span>UNAUTHORIZED ACCESS /// 系统被黑 /// EXPLOIT PAYLOAD /// 数据外泄 /// SECURITY COMPROMISED /// 赛博朋克 ///&nbsp;</span>
+      <span>UNAUTHORIZED ACCESS /// 系统被黑 /// EXPLOIT PAYLOAD /// 数据外泄 /// SECURITY COMPROMISED /// 赛博朋克 ///&nbsp;</span>
+      <span>UNAUTHORIZED ACCESS /// 系统被黑 /// EXPLOIT PAYLOAD /// 数据外泄 /// SECURITY COMPROMISED /// 赛博朋克 ///&nbsp;</span>
+      <span>UNAUTHORIZED ACCESS /// 系统被黑 /// EXPLOIT PAYLOAD /// 数据外泄 /// SECURITY COMPROMISED /// 赛博朋克 ///&nbsp;</span>
+    </div>
+  </div>
+</div>
+
+<!-- CTA -->
+<section id="cta">
+  <span class="cta-eyebrow">// ENTER THE MATRIX</span>
+  <h2 class="reveal">АУДИТ ВАШЕГО СЕРВЕРА<br>ЗАЙМЁТ МЕНЬШЕ <span class="r">МИНУТЫ</span>.</h2>
+  <p class="cta-sub reveal">Бот готов к тестированию. Первая проверка — бесплатно, без SMS и ввода карт. Узнай слабые места раньше злоумышленников.</p>
+  <div class="cta-btns reveal">
+    <a href="https://t.me/neon_spectre_bot" class="btn-primary btn-large interactive" target="_blank">
+      <span class="tg-icon">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="white"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.894 8.221l-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.12l-6.871 4.326-2.962-.924c-.643-.204-.657-.643.136-.953l11.57-4.461c.537-.194 1.006.131.833.941z"/></svg>
+        Запустить Бота
+      </span>
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-jp">スペクター セキュリティ</div>
+  <div class="footer-info">
+    <div class="footer-logo interactive" style="font-size: 2rem;"><a href="index.html" style="text-decoration:none; color:inherit;">SPECTRE</a></div>
+    <div class="footer-links">
+      <a href="index.html" class="interactive">Главная</a>
+      <a href="terms.html" class="interactive">Пользовательское соглашение</a>
+      <a href="privacy.html" class="interactive">Политика конфиденциальности</a>
+    </div>
+  </div>
+  <div class="footer-requisites">
+    <p><strong>Оператор ПДн:</strong> ИП Акулинин Николай Владимирович</p>
+    <p><strong>ИНН:</strong> 772603180960 | <strong>ОГРНИП:</strong> 322774600709243 | <strong>ОКВЭД:</strong> 62.01 (основной), 62.02, 62.09</p>
+    <p><strong>Юридический адрес:</strong> г. Москва</p>
+    <p><strong>Сайт:</strong> <a href="https://nexusbots.ru" target="_blank" class="interactive">https://nexusbots.ru</a> | <strong>Email:</strong> <a href="mailto:nexusbots.studio@gmail.com" class="interactive">nexusbots.studio@gmail.com</a></p>
+    <p style="opacity: 0.5; margin-top: 1.5rem; font-size: 0.65rem;">© 2026 NEXUSBOTS CORP. — HACK THE CORE. Все права защищены.<br>Номер в реестре ИСПДн Роскомнадзора: не зарегистрирован (персональные данные не собираются).</p>
+  </div>
+</footer>
+
+<div id="no-cookie-banner" class="cookie-banner">
+  <div class="cookie-content">
+    <span class="cookie-icon">👁️‍🗨️</span>
+    <p><strong>NEXUSBOTS ZERO-TRACKING:</strong> Мы принципиально <strong>не используем</strong> cookie-файлы и сторонние аналитические трекеры (включая инструменты Yandex и Google). Данный сайт не собирает ваши персональные данные. Подробнее — в <a href="privacy.html" class="interactive">Политике конфиденциальности</a>.</p>
+  </div>
+  <button id="cookie-ok" class="btn-primary cookie-btn interactive">ОК</button>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
